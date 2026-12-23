@@ -77,8 +77,9 @@ document.body.appendChild(d);
 d.animate([{transform:'translate(0,0) rotate(0)'},{transform:'translate('+(Math.random()*160-80)+'px,'+(innerHeight+40)+'px) rotate('+(Math.random()*1080-540)+'deg)'}],{duration:2200+Math.random()*1800,delay:Math.random()*900,fill:'forwards',easing:'ease-in'}).onfinish=(function(e){return function(){e.remove()}})(d);
 }
 }
-document.getElementById('no').onclick=function(){document.getElementById('yay').textContent='Oh, schade! Gib mir kurz Bescheid, dann finden wir einen anderen Abend.'};
-document.getElementById('keep').onclick=function(){document.getElementById('yay').textContent='Juhu, ich freue mich! Gib mir noch kurz Bescheid, dass du dabei bist.'};
+function answer(id,text){var b=document.getElementById(id);function go(){var y=document.getElementById('yay');y.textContent=text;y.scrollIntoView({behavior:'smooth',block:'nearest'})}b.style.touchAction='manipulation';b.addEventListener('pointerup',go);b.addEventListener('click',go)}
+answer('no','Oh, schade! Gib mir kurz Bescheid, dann finden wir einen anderen Abend.');
+answer('keep','Juhu, ich freue mich! Gib mir noch kurz Bescheid, dass du dabei bist.');
 </script>
 <script>
 (function(){
