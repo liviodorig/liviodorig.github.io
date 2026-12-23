@@ -28,6 +28,12 @@ p{font-size:1.2rem;line-height:1.5}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.flame{animation:none}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+.sign{font-family:Caveat,cursive;font-size:3rem;margin:2rem 0 0;transform:rotate(-4deg);animation:write 2.2s 1.4s ease-in-out backwards}
+@keyframes write{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
+@media (prefers-reduced-motion:reduce){.sign{animation:none}}
+</style>
 </head>
 <body>
 <main>
@@ -41,7 +47,8 @@ p{font-size:1.2rem;line-height:1.5}
 </div>
 <div class="cake" hidden id="cake" aria-hidden="true"><div class="flame"></div><div class="candle"></div><div class="top"></div><div class="base"></div></div>
 <div id="start" hidden>
-<p>Wünsch dir etwas, dann blas die Kerze aus.</p>
+<p id="hint">Tippe auf den Kuchen und streu 5-mal Streusel darauf.</p>
+
 <button id="blow">Kerze ausblasen</button>
 </div>
 <div id="invite" hidden aria-live="polite">
@@ -51,6 +58,7 @@ p{font-size:1.2rem;line-height:1.5}
 <button id="keep">Ja, ich bin dabei</button>
 <button id="no" style="background:transparent;color:var(--ink);border:2px solid var(--cake);margin-top:.75rem">Nein, ich kann leider nicht</button>
 <p id="yay" role="status"></p>
+
 </div>
 </div>
 </main>
@@ -112,6 +120,24 @@ g.animate([{transform:'rotate(0)'},{transform:'rotate(-5deg)'},{transform:'rotat
 document.getElementById('lid').animate([{transform:'none',opacity:1},{transform:'translateY(-90px) rotate(-14deg)',opacity:0}],{duration:800,delay:500,fill:'forwards',easing:'ease-out'});
 setTimeout(show,1500);
 };
+</script>
+<script>
+(function(){
+var cake=document.getElementById('cake'),blow=document.getElementById('blow'),n=0;
+cake.style.cssText='position:relative;cursor:pointer;touch-action:manipulation';
+blow.hidden=true;
+function add(x,y){
+if(cake.classList.contains('out'))return;
+var top=cake.querySelector('.top').offsetTop,w=cake.clientWidth,col=['#ffd45c','#7fd8ff','#a8e6a1','#8b5cf6','#ff5c8a'];
+x=Math.max(20,Math.min(w-20,x));y=Math.max(top+14,Math.min(cake.clientHeight-14,y));
+for(var i=0;i<9;i++){var e=document.createElement('span');e.style.cssText='position:absolute;pointer-events:none;width:9px;height:3px;border-radius:2px;left:'+(x+Math.random()*32-20)+'px;top:'+(y+Math.random()*22-12)+'px;background:'+col[i%5]+';transform:rotate('+Math.random()*180+'deg)';cake.appendChild(e)}
+n++;
+var hint=document.getElementById('hint');
+if(n<5)hint.textContent='Noch '+(5-n)+'-mal Streusel, dann kannst du die Kerze ausblasen.';
+else{hint.textContent='Sieht lecker aus! Wünsch dir etwas und blas die Kerze aus.';blow.hidden=false}
+}
+cake.addEventListener('click',function(e){var r=cake.getBoundingClientRect();add(e.clientX-r.left,e.clientY-r.top)});
+})();
 </script>
 </body>
 </html>
