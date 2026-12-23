@@ -1,11 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alles Gute, Anna!</title>
+<meta name="claude:search" content="Eine Geburtstagskarte für Anna auf Deutsch. Man bläst eine Kerze aus, danach erscheint die Einladung, den Abend des 30. Dezember freizuhalten.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1f1230;--ink:#fff8ee;--cake:#ff8fb1;--icing:#fff8ee;--flame:#ffd45c;--dark:#2b1842;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Fraunces,Georgia,serif;text-align:center;padding:2.5rem 1.25rem}
+main{max-width:30rem;margin:auto}
+h1{font-size:clamp(3rem,15vw,5.5rem);line-height:.95;margin:0 0 2.5rem;font-weight:800}
+.cake{width:13rem;margin:0 auto 2rem}
+.flame{width:1.6rem;height:2.4rem;margin:0 auto;background:var(--flame);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;animation:f 1.1s ease-in-out infinite alternate;transform-origin:bottom;transition:opacity .4s}
+@keyframes f{to{transform:scale(.88,1.08) rotate(4deg)}}
+.candle{width:.9rem;height:4rem;margin:.2rem auto 0;background:repeating-linear-gradient(-45deg,var(--cake) 0 6px,var(--icing) 6px 12px)}
+.top{height:2rem;background:var(--icing);border-radius:1rem 1rem 0 0}
+.base{height:5rem;background:var(--cake);border-radius:0 0 .5rem .5rem}
+.out .flame{opacity:0;animation:none}
+button{font:inherit;font-weight:800;font-size:1.15rem;background:var(--cake);color:var(--dark);border:0;border-radius:3rem;padding:.9rem 1.8rem;cursor:pointer}
+button:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
+p{font-size:1.2rem;line-height:1.5}
+.date{font-size:clamp(2.2rem,11vw,3.6rem);font-weight:800;line-height:1.05;margin:.5rem 0}
+.leaf{width:15rem;margin:0 auto 2.5rem;background:var(--flame);color:var(--dark);border-radius:.5rem;border-top:2rem solid var(--cake);padding:1rem;transform:rotate(-3deg);font-size:1.4rem}
+.leaf b{display:block;font-size:7rem;line-height:1.15}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.flame{animation:none}}
+</style>
 </head>
 <body>
-    <h1>Seckelverein-Appenzell</h1>
+<main>
+<h1>Happy<br>Birthday,<br>Anna!</h1>
+<div class="cake" id="cake" aria-hidden="true"><div class="flame"></div><div class="candle"></div><div class="top"></div><div class="base"></div></div>
+<div id="start">
+<p>Wünsch dir etwas, dann blas die Kerze aus.</p>
+<button id="blow">Kerze ausblasen</button>
+</div>
+<div id="invite" hidden aria-live="polite">
+<div class="leaf">Dezember<b>30</b>am Abend</div>
+<p>Halte dir diesen Abend frei. Wir unternehmen etwas zusammen!</p>
+<button id="keep">Ich halte den Abend frei</button>
+<p id="yay" role="status"></p>
+</div>
+</main>
+<script>
+document.getElementById('blow').onclick=function(){
+var c=document.getElementById('cake');c.classList.add('out');setTimeout(function(){c.hidden=true;document.getElementById('invite').hidden=false},600);
+document.getElementById('start').hidden=true;
+};
+document.getElementById('keep').onclick=function(){document.getElementById('yay').textContent='Juhu, ich freue mich! Gib mir noch kurz Bescheid, dass du dabei bist.'};
+</script>
 </body>
 </html>
